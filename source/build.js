@@ -1,0 +1,14 @@
+const fs=require('fs'),p=require('path');
+const r=f=>fs.readFileSync(p.join(__dirname,f),'utf8');
+const nm='node_modules/';
+const font=(fam,w,file)=>`@font-face{font-family:'${fam}';font-weight:${w};font-style:normal;font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(p.join(__dirname,file)).toString('base64')}) format('woff2')}`;
+const fonts=[font('Barlow Condensed',600,nm+'@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2'),font('Barlow Condensed',700,nm+'@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2'),font('Inter',400,nm+'@fontsource/inter/files/inter-latin-400-normal.woff2'),font('Inter',600,nm+'@fontsource/inter/files/inter-latin-600-normal.woff2'),font('Inter',700,nm+'@fontsource/inter/files/inter-latin-700-normal.woff2')].join('\n');
+const safe=s=>s.replace(/<\/script/gi,'<\\/script');
+const libs=['jspdf/dist/jspdf.umd.min.js','jspdf-autotable/dist/jspdf.plugin.autotable.min.js','jszip/dist/jszip.min.js','qrcode-generator/qrcode.js','jsqr/dist/jsQR.js'].map(f=>'/* '+f+' */\n'+safe(r(nm+f))).join('\n;\n');
+const app=['core.js','pages1.js','pages2.js','cloud.js','pages3.js'].map(f=>r('src/'+f)).join('\n');
+let html=r('src/index.tpl.html');
+const rep=(k,v)=>{html=html.split(k).join('\u0000'+k+'\u0000');const parts=html.split('\u0000');html=parts.map(x=>x===k?v:x).join('')};
+rep('/*FONTS*/',fonts);rep('/*CSS*/',r('src/style.css'));rep('/*LIBS*/',libs);rep('/*APP*/',safe(app));
+fs.mkdirSync(p.join(__dirname,'../dist'),{recursive:true});
+fs.writeFileSync(p.join(__dirname,'../dist/index.html'),html);
+console.log('ok',(html.length/1024).toFixed(0)+' KB');

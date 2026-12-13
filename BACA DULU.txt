@@ -1,0 +1,37 @@
+3D GYM - APLIKASI KASIR, ABSENSI QR & KEUANGAN
+===============================================
+
+ISI FOLDER
+  index.html                       -> aplikasi (satu file, jalan tanpa internet)
+  Pasang Aplikasi 3D Gym.bat       -> installer (klik 2x, cukup sekali)
+  Buka 3D Gym.bat                  -> peluncur aplikasi
+  logo-3dgym.ico                   -> ikon
+
+CARA PASANG (3 LANGKAH)
+  1. Pastikan PC memakai Windows 10/11 dan sudah ada Google Chrome (atau Microsoft Edge).
+  2. Klik dua kali "Pasang Aplikasi 3D Gym.bat".
+  3. Buka lewat ikon "3D Gym Kasir" di Desktop.
+
+LOGIN AWAL
+  Username : 3dgym-management      Password : admin123
+  >> Segera ganti di menu Pengaturan <<
+
+DATA TERSIMPAN DI
+  %LocalAppData%\3DGym-App   (di PC ini). Jangan hapus folder itu.
+  Lakukan BACKUP rutin: menu Pengaturan > Download Backup (.json), simpan di flashdisk/Google Drive.
+
+BACKUP KE SUPABASE (otomatis)
+  1. Supabase > SQL Editor: jalankan SQL dari tombol "Lihat SQL Setup" di menu Pengaturan.
+  2. Supabase > Authentication > Users > Add user (email+password, Auto Confirm).
+  3. Pengaturan > Backup Cloud: isi Project URL, anon key, email & password tadi > Simpan & Tes Koneksi.
+  Setelah itu data dicadangkan otomatis tiap ada perubahan (jeda minimal 5 menit) dan saat logout.
+
+UPDATE OTOMATIS (tanpa pasang ulang)
+  Tulis alamat file index.html terbaru (1 baris) di update-url.txt (folder C:\3DGym).
+  Setiap ikon 3D Gym Kasir dibuka, versi terbaru diunduh otomatis. Tanpa internet memakai versi lama.
+
+CATATAN
+  - Struk langsung dicetak ke printer default (mode --kiosk-printing). Untuk mematikannya,
+    buka "Buka 3D Gym.bat" dengan Notepad lalu hapus tulisan --kiosk-printing.
+  - Tanpa installer: buka index.html langsung di Chrome/Edge juga bisa.
+  - Untuk update aplikasi: ganti index.html di C:\3DGym. Data tidak hilang.
